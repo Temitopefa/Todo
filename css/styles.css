@@ -156,7 +156,7 @@
     /* ── Stat Cards ─────────────────────────────────────── */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
       margin-bottom: 32px;
     }
@@ -180,9 +180,10 @@
       border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     }
 
-    .stat-card.total::before  { background: var(--clr-accent); }
-    .stat-card.active::before { background: var(--clr-warning); }
-    .stat-card.done::before   { background: var(--clr-success); }
+    .stat-card.total::before    { background: var(--clr-accent); }
+    .stat-card.active::before   { background: var(--clr-warning); }
+    .stat-card.done::before     { background: var(--clr-success); }
+    .stat-card.overdue::before  { background: var(--clr-danger); }
 
     .stat-label {
       font-size: .75rem;
@@ -201,9 +202,10 @@
       color: var(--clr-text-primary);
     }
 
-    .stat-card.total  .stat-number { color: var(--clr-accent); }
-    .stat-card.active .stat-number { color: var(--clr-warning); }
-    .stat-card.done   .stat-number { color: var(--clr-success); }
+    .stat-card.total   .stat-number { color: var(--clr-accent); }
+    .stat-card.active  .stat-number { color: var(--clr-warning); }
+    .stat-card.done    .stat-number { color: var(--clr-success); }
+    .stat-card.overdue .stat-number { color: var(--clr-danger); }
 
     /* ── Tabs + Add Button ──────────────────────────────── */
     .toolbar {
@@ -244,6 +246,10 @@
       background: var(--clr-accent);
       color: #fff;
       box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn[data-tab="overdue"].active {
+      background: var(--clr-danger);
     }
 
     .add-btn {
@@ -363,6 +369,27 @@
     .submit-btn:hover { background: var(--clr-accent-hover); transform: translateY(-1px); }
     .submit-btn svg { width: 15px; height: 15px; }
 
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cancel-card-btn {
+      font-family: var(--font-body);
+      font-size: .875rem;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--clr-border);
+      background: transparent;
+      color: var(--clr-text-secondary);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .cancel-card-btn:hover { background: var(--clr-danger-light); color: var(--clr-danger); border-color: transparent; }
+
     /* ── Todo Cards ─────────────────────────────────────── */
     .todo-list { display: flex; flex-direction: column; gap: 10px; }
 
@@ -437,6 +464,18 @@
     /* ── Todo Body ──────────────────────────────────────── */
     .todo-body { flex: 1; min-width: 0; }
 
+    .todo-title {
+      font-family: var(--font-display);
+      font-size: .8125rem;
+      font-weight: 700;
+      color: var(--clr-text-muted);
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 3px;
+    }
+
+    .done-card .todo-title { color: var(--clr-done-text); }
+
     .todo-desc {
       font-size: .9375rem;
       font-weight: 500;
@@ -471,6 +510,7 @@
     .badge.health   { background: var(--clr-success-light);  color: var(--clr-success); }
     .badge.shopping { background: #fdf2f8; color: #a21caf; }
     .badge.other    { background: var(--clr-surface-alt);    color: var(--clr-text-secondary); }
+    .badge.overdue  { background: var(--clr-danger-light);   color: var(--clr-danger); font-weight: 600; }
 
     [data-theme="dark"] .badge.shopping { background: #2e0a3a; color: #e879f9; }
 
@@ -482,6 +522,7 @@
       gap: 4px;
     }
 
+    .todo-date.overdue { color: var(--clr-danger); font-weight: 500; }
     .todo-date svg { width: 11px; height: 11px; }
 
     /* ── Hover Actions ──────────────────────────────────── */
@@ -644,7 +685,7 @@
 
     /* ── Responsive ─────────────────────────────────────── */
     @media (max-width: 580px) {
-      .stats-grid { grid-template-columns: repeat(3,1fr); gap: 10px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .stat-number { font-size: 1.75rem; }
       .form-grid { grid-template-columns: 1fr; }
       .toolbar { flex-wrap: wrap; }
