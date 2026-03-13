@@ -530,8 +530,8 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      opacity: 0;
-      pointer-events: none;
+      opacity: 1;
+      pointer-events:all;
       transition: opacity var(--transition);
       flex-shrink: 0;
     }
@@ -542,8 +542,8 @@
     }
 
     .action-btn {
-      width: 32px;
-      height: 32px;
+      width: 40px;
+      height: 40px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--clr-border);
       background: var(--clr-surface-alt);
