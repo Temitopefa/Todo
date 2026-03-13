@@ -240,23 +240,22 @@ function toggleCreateCard() {
 
 // ── Dark Mode 
 function toggleTheme() {
-  const html      = document.documentElement
-  const isDark    = html.getAttribute('data-theme') === 'dark'
-  const nextTheme = isDark ? 'light' : 'dark'
+  const html = document.documentElement;
+  const isDark = html.getAttribute("data-theme") === "dark";
 
-  html.setAttribute('data-theme', nextTheme)
-  moonIcon.style.display = isDark ? 'block' : 'none'
-  sunIcon.style.display  = isDark ? 'none'  : 'block'
+  const nextTheme = isDark ? "light" : "dark";
 
-  localStorage.setItem('tasky-theme', nextTheme)
+  html.setAttribute("data-theme", nextTheme);
+
+  localStorage.setItem("tasky-theme", nextTheme);
 }
 
+
 function loadTheme() {
-  const saved = localStorage.getItem('tasky-theme')
-  if (saved === 'dark') {
-    document.documentElement.setAttribute('data-theme', 'dark')
-    moonIcon.style.display = 'none'
-    sunIcon.style.display  = 'block'
+  const saved = localStorage.getItem("tasky-theme");
+
+  if (saved) {
+    document.documentElement.setAttribute("data-theme", saved);
   }
 }
 
